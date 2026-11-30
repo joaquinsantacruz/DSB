@@ -24,8 +24,6 @@ rg -o '.{0,300}storage.{0,300}' Videos/
 
 Filenames contain spaces, accents, and `|`, so always quote paths.
 
-`Teorias/05- Clase Solidity-EVM.md` and `Teorias/Clase03-Solidity-EVM-20251013.md` contain the same text. Read just one.
-
 ## Assignments and how they connect
 
 | # | Stack | Task |
