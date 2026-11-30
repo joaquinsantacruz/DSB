@@ -4,9 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Course material for UNLP Facultad de Informática, "Desarrollo de Software para Blockchain" (Cursada 2026). It is not a code project: there is no build, lint, or test tooling, and no solution code yet. It is a git repo (branch `main`, remote `origin` = github.com/joaquinsantacruz/DSB). All source content is in Spanish.
+Course material for UNLP Facultad de Informática, "Desarrollo de Software para Blockchain" (Cursada 2026). It is not a code project: there is no repo-wide build, lint, or test tooling; solution code lives inside each assignment folder. It is a git repo (branch `main`, remote `origin` = github.com/joaquinsantacruz/DSB). All source content is in Spanish.
 
 - `Teorias/`: lecture slides (Bitcoin basics, Ethereum, Solidity/EVM, Web3, Brownie, Rust, Solana/Anchor, ERC-20/ERC-721, patterns, oracles, bridges).
+- `PDFs/`: the original lecture PDFs that `Teorias/` was converted from, one per lecture with the same filename. Check them when a slide's diagram or code screenshot matters.
 - `Ejercicios/EjN/`: one folder per graded assignment, holding its statement (`EjercitaciónN.md`) and its solution.
 - `Videos/`: lecture transcripts plus `links.md`, which maps each video title (same as the transcript filename) to its YouTube URL. Clase 01 ("sin sonido") and the videos marked "no tiene subs" (Web3, Brownie P1, Rust P1/P2) have no transcript. The five `EVM (… Parte) | Taller Avanzado…` transcripts are an external EVM deep-dive workshop (Germán Küber), not course lectures.
 
@@ -14,7 +15,7 @@ The number prefixes in `Teorias/`, `Videos/`, and `links.md` do not agree with e
 
 ## Reading the files
 
-Every file is Markdown produced by markitdown. The slides and assignments were PDFs converted to HTML with pdf2htmlEX; the HTML originals are gone, so their images survive only as `![](data:image/png;base64...)` placeholders and any content that lived in a diagram or screenshot is lost. Do not infer what a placeholder showed.
+Every file started as Markdown produced by markitdown from PDFs converted to HTML with pdf2htmlEX. The `Teorias/` files and the Ej1/Ej2 statements have since been hand-cleaned: image placeholders removed, slide-wrapped lines joined into paragraphs, headings added, and code put in fenced blocks. Content that lived only in a diagram or screenshot is missing from the Markdown; for lectures, look it up in the matching file in `PDFs/` instead of guessing.
 
 Each transcript in `Videos/` is a single line with no newlines, so line-based reads return the whole file at once. Search with context instead:
 
