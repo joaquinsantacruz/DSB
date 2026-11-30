@@ -1,0 +1,7 @@
+[profile.default]
+src = "contracts"
+script = "script"
+out = "out"
+
+[lint]
+lint_on_build = false

@@ -14,6 +14,25 @@ Seven independent contracts in [`../contracts/`](../contracts/) (UserRegistry an
 
 ## Deploy
 
+### From the terminal (Foundry)
+
+[`../script/Deploy.s.sol`](../script/Deploy.s.sol) deploys all eight contracts in one run. From `Ejercicios/Ej2/`:
+
+```bash
+# Terminal 1: local node with 10 funded accounts
+anvil
+
+# Terminal 2: deploy with anvil's account 0 (its well-known test key)
+forge script script/Deploy.s.sol --rpc-url http://127.0.0.1:8545 --broadcast \
+  --private-key 0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
+```
+
+The deployer becomes owner of `Counter`, `PersonalWallet` and `Voting` (candidates `Alice`, `Bob`, `Carol`) and buyer of `Escrow`. `Escrow`'s seller and arbiter default to anvil accounts 1 and 2; override them with the `SELLER` and `ARBITER` env vars (required on a public testnet). Deployed addresses are printed at the end and saved in `broadcast/Deploy.s.sol/<chainId>/run-latest.json`; ABIs are in `out/<Contract>.sol/<Contract>.json`.
+
+For Sepolia, change `--rpc-url` to a Sepolia RPC endpoint and use your own key (better `--account <name>` from `cast wallet import` than a raw key in the shell history).
+
+### With Remix
+
 With [Remix](https://remix.ethereum.org):
 
 1. Paste each file from `contracts/` into the workspace (keep `UserRegistry.sol` next to `MessageWall.sol`, which imports it).

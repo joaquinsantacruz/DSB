@@ -1,3 +1,8 @@
 .omc/
 .atl/
 .venv/
+
+# Foundry build artifacts
+out/
+cache/
+broadcast/
