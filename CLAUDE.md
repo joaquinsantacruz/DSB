@@ -15,7 +15,7 @@ The number prefixes in `Teorias/`, `Videos/`, and `links.md` do not agree with e
 
 ## Reading the files
 
-Every file started as Markdown produced by markitdown from PDFs converted to HTML with pdf2htmlEX. The `Teorias/` files and the Ej1/Ej2 statements have since been hand-cleaned: image placeholders removed, slide-wrapped lines joined into paragraphs, headings added, and code put in fenced blocks. Content that lived only in a diagram or screenshot is missing from the Markdown; for lectures, look it up in the matching file in `PDFs/` instead of guessing.
+Every file started as Markdown produced by markitdown from PDFs converted to HTML with pdf2htmlEX. The `Teorias/` files and the assignment statements (`Ejercicios/Ej1`–`Ej5`) have since been hand-cleaned: image placeholders removed, slide-wrapped lines joined into paragraphs, headings added, and code put in fenced blocks. Content that lived only in a diagram or screenshot is missing from the Markdown; for lectures, look it up in the matching file in `PDFs/` instead of guessing.
 
 Each transcript in `Videos/` is a single line with no newlines, so line-based reads return the whole file at once. Search with context instead:
 
