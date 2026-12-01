@@ -36,3 +36,9 @@ Filenames contain spaces, accents, and `|`, so always quote paths.
 | 5 | Rust + Anchor (Solana) | Proposal voting system. State must live in **PDAs, not global collections**. TS tests optional |
 
 Assignment 3 depends on the contracts deployed in Assignment 2, so the events Assignment 3 listens to must be emitted by the Assignment 2 contracts. Assignment 5 says it reuses "the previous activity's statement", but its spec (voting) matches Assignment 2's voting contract, not Assignment 4's auction; follow the spec it states. Read the full assignment text before writing any solution; the table above is only a summary.
+
+## Solving an assignment
+
+Follow `Ejercicios/Ej2` as the reference layout: one file per assignment point, docs in `docs/README.md` (plus `docs/FLOWS.md` for contract flows), terminal-first tooling with build outputs gitignored, and small scoped commits (`feat(ejN): ...`, `docs(ejN): ...`).
+
+Every assignment that runs against a local node gets an interactive `EjN/tui.py` modeled on `Ejercicios/Ej2/tui.py`: a single stdlib-only Python file that shells out to the stack's CLI and runs with no arguments. It offers to start the local node in the background as an explicit option (never silently), deploys when the contracts are missing, and then shows user → contract → action menus. The predefined users Alice, Bob and Carol map to the node's test accounts, one terminal per user. The user menu also has an option to stop the node by exact PID. Document it in the assignment's README.
