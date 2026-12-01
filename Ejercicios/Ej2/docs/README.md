@@ -29,6 +29,18 @@ forge script script/Deploy.s.sol --rpc-url http://127.0.0.1:8545 --broadcast \
 
 The deployer becomes owner of `Counter`, `PersonalWallet` and `Voting` (candidates `Alice`, `Bob`, `Carol`) and buyer of `Escrow`. `Escrow`'s seller and arbiter default to anvil accounts 1 and 2; override them with the `SELLER` and `ARBITER` env vars (required on a public testnet). Deployed addresses are printed at the end and saved in `broadcast/Deploy.s.sol/<chainId>/run-latest.json`; ABIs are in `out/<Contract>.sol/<Contract>.json`.
 
+#### Interactive TUI
+
+[`../tui.py`](../tui.py) (Python stdlib + Foundry) gives a menu for every contract function. Run `python3 tui.py` in one terminal per user. If anvil is not running it offers to start it in the background (stop it with the "Stop anvil" option in the user menu), and it deploys the contracts when they are missing. Then pick a user:
+
+| User | anvil account | Role |
+|------|---------------|------|
+| Alice | 1 | Escrow seller |
+| Bob | 0 (deployer) | Owner of Counter, PersonalWallet and Voting; Escrow buyer |
+| Carol | 2 | Escrow arbiter |
+
+Address prompts also accept a user name (`alice`). Contract addresses are read from `broadcast/Deploy.s.sol/31337/run-latest.json`; set `RPC_URL` if anvil is not on `http://127.0.0.1:8545`.
+
 For Sepolia, change `--rpc-url` to a Sepolia RPC endpoint and use your own key (better `--account <name>` from `cast wallet import` than a raw key in the shell history).
 
 ### With Remix
