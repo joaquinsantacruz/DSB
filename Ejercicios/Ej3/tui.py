@@ -21,6 +21,7 @@ from urllib.request import Request, urlopen
 
 RPC = os.environ.get("RPC_URL", "http://127.0.0.1:8545")
 HERE = Path(__file__).parent
+SCRIPTS = HERE / "scripts"
 EJ2 = HERE.parent / "Ej2"
 BROADCAST = EJ2 / "broadcast/Deploy.s.sol/31337/run-latest.json"
 VENV = HERE.parents[1] / ".venv"
@@ -185,13 +186,13 @@ def stop_anvil():
 
 
 def script(user, name, *args):
-    r = subprocess.run([PY, str(HERE / name), "--user", user, *args], capture_output=True, text=True)
+    r = subprocess.run([PY, str(SCRIPTS / name), "--user", user, *args], capture_output=True, text=True)
     return (r.stdout + r.stderr).strip()
 
 
 def listen(name, past):
     """Runs the script's listener in the foreground until Ctrl-C."""
-    p = subprocess.Popen([PY, str(HERE / name), "listen", *(["--past"] if past else [])])
+    p = subprocess.Popen([PY, str(SCRIPTS / name), "listen", *(["--past"] if past else [])])
     try:
         p.wait()
     except KeyboardInterrupt:  # the child got the same SIGINT and exits on its own

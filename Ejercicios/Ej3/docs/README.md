@@ -1,16 +1,16 @@
 # Ej3: Web3.py scripts
 
-One script per assignment point, all talking to the contracts deployed in Ej2 (no Ej2 changes were needed: every event and function the statement asks for already exists). Each script reads, writes and listens to events. Shared code (connection, ABI/address loading, signing, listener, CLI) is in [`../common.py`](../common.py).
+One script per assignment point, all talking to the contracts deployed in Ej2 (no Ej2 changes were needed: every event and function the statement asks for already exists). Each script reads, writes and listens to events. Shared code (connection, ABI/address loading, signing, listener, CLI) is in [`scripts/common.py`](../scripts/common.py).
 
 | Script | Assignment point | Ej2 contract(s) | Commands |
 |--------|------------------|-----------------|----------|
-| `contact_book.py` | 1 | `ContactBook` | `get-contact`, `list-contacts`, `add-contact`, `update-contact`, `remove-contact`, `listen` |
-| `counter.py` | 2 | `Counter` | `get-count`, `increment`, `decrement`, `is-whitelisted`, `add-to-whitelist`, `remove-from-whitelist`, `get-owner`, `listen` |
-| `personal_wallet.py` | 3 | `PersonalWallet` | `get-balance`, `deposit`, `withdraw`, `get-owner`, `listen` |
-| `todo_list.py` | 4 | `TodoList` | `list-tasks`, `list-tasks-by-priority`, `list-tasks-by-status`, `add-task`, `update-task`, `delete-task`, `listen` |
-| `voting.py` | 5 | `Voting` | `get-candidates`, `vote-candidate`, `has-voted`, `is-ended`, `declare-winner`, `listen` |
-| `user_registry_wall.py` | 6 | `UserRegistry` + `MessageWall` | `register-user`, `is-registered`, `get-username`, `post-message`, `get-messages`, `listen` |
-| `escrow.py` | 7 | `Escrow` | `get-state`, `get-parties`, `deposit`, `release`, `refund`, `listen` |
+| `scripts/contact_book.py` | 1 | `ContactBook` | `get-contact`, `list-contacts`, `add-contact`, `update-contact`, `remove-contact`, `listen` |
+| `scripts/counter.py` | 2 | `Counter` | `get-count`, `increment`, `decrement`, `is-whitelisted`, `add-to-whitelist`, `remove-from-whitelist`, `get-owner`, `listen` |
+| `scripts/personal_wallet.py` | 3 | `PersonalWallet` | `get-balance`, `deposit`, `withdraw`, `get-owner`, `listen` |
+| `scripts/todo_list.py` | 4 | `TodoList` | `list-tasks`, `list-tasks-by-priority`, `list-tasks-by-status`, `add-task`, `update-task`, `delete-task`, `listen` |
+| `scripts/voting.py` | 5 | `Voting` | `get-candidates`, `vote-candidate`, `has-voted`, `is-ended`, `declare-winner`, `listen` |
+| `scripts/user_registry_wall.py` | 6 | `UserRegistry` + `MessageWall` | `register-user`, `is-registered`, `get-username`, `post-message`, `get-messages`, `listen` |
+| `scripts/escrow.py` | 7 | `Escrow` | `get-state`, `get-parties`, `deposit`, `release`, `refund`, `listen` |
 
 Every command is also a plain Python function named after the action (`get_contact()`, `vote_candidate()`, ...) whose first parameter is the acting user.
 
@@ -39,10 +39,10 @@ A script exits with an explanatory message if the artifacts are missing or there
 
 ## Run
 
-From `Ejercicios/Ej3/`; `--user` is `alice` (default), `bob` or `carol` and goes before the command. Address arguments also accept a user name.
+From `Ejercicios/Ej3/scripts/`; `--user` is `alice` (default), `bob` or `carol` and goes before the command. Address arguments also accept a user name.
 
 ```bash
-PY=../../.venv/bin/python
+PY=../../../.venv/bin/python
 $PY contact_book.py --user alice add-contact carol "Carol" 555-1234 carol@example.com
 $PY contact_book.py --user alice list-contacts
 $PY counter.py --user bob increment
@@ -96,4 +96,4 @@ This is the same mapping as Ej2's TUI, so Bob (not Alice) is the one who can wit
 - **TodoList**: task ids start at 1 and are per user.
 - **PersonalWallet**: `deposit` goes through the same internal path as the contract's `receive()` (a plain ETH transfer), so both emit `Deposited`.
 - **Voting**: candidate ids are 0-based (`get-candidates` prints them).
-- **Anvil keys are public**, they are hardcoded in `common.py` for local use only. For a public testnet use your own key and never commit it.
+- **Anvil keys are public**, they are hardcoded in `scripts/common.py` for local use only. For a public testnet use your own key and never commit it.

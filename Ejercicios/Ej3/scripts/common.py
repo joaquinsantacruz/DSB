@@ -12,7 +12,7 @@ from web3 import Web3
 from web3.exceptions import ContractLogicError
 
 RPC = os.environ.get("RPC_URL", "http://127.0.0.1:8545")
-EJ2 = Path(__file__).resolve().parent.parent / "Ej2"
+EJ2 = Path(__file__).resolve().parents[2] / "Ej2"
 
 w3 = Web3(Web3.HTTPProvider(RPC))
 
