@@ -47,6 +47,16 @@ All commands run from the repository root.
 
 The same seed always restores the same two addresses, in the same order.
 
+## TUI
+
+`tui.py` wraps the three scripts in a menu. Run it with any Python 3, no arguments:
+
+```bash
+python3 Ejercicios/Ej1/tui.py
+```
+
+If `cryptos` is missing, it offers to create `.venv` at the repository root and install `requirements.txt`. Then you can generate a new wallet or paste a seed to restore one, and check balances or send from address 1 to address 2. The seed only lives in memory while the TUI runs. There is no local node: every action goes to public testnet3 servers.
+
 ## Notes
 
 - **546 sat instead of 20.** The assignment asks for 20 sat, but nodes reject it with `dust, tx with dust output must be 0-fee`. 546 sat is the dust limit for these legacy (P2PKH) addresses.
