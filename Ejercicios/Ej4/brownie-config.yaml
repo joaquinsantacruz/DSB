@@ -1,0 +1,23 @@
+dotenv: .env
+
+compiler:
+  solc:
+    version: 0.8.24
+    optimizer:
+      enabled: true
+      runs: 200
+
+# Mocks are test helpers, not part of the audited contract: keep them out of the coverage report.
+reports:
+  exclude_paths:
+    - contracts/mocks/*.sol
+
+# Per-network auction parameters read by scripts/deploy.py (durations in seconds).
+# `development` and `anvil` are local; `sepolia` uses realistic windows.
+auction:
+  item: "Sealed-bid lot #1"
+  networks:
+    development: {deposit: 1000000000000000000, start_delay: 30, commit_duration: 300, reveal_duration: 300}
+    anvil: {deposit: 1000000000000000000, start_delay: 30, commit_duration: 300, reveal_duration: 300}
+    sepolia: {deposit: 10000000000000000, start_delay: 300, commit_duration: 3600, reveal_duration: 3600}
+
