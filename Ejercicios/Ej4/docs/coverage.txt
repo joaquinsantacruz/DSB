@@ -1,0 +1,46 @@
+Coverage report - SealedBidAuction (Brownie, local anvil with --steps-tracing)
+
+Summary
+  Statements : 42/47 = 89.4%
+  Branches   : 58/68 outcomes = 85.3%   (34 branches; true 29, false 29)
+  Brownie combined score (mean of the two): 87.3%   Requirement: >= 80%
+
+Exclusions
+  - contracts/mocks/ReentrantAttacker.sol and contracts/mocks/RejectingReceiver.sol are test helpers,
+    excluded from the report (brownie-config.yaml: reports.exclude_paths).
+  - The view functions stage() and sellerEntitlement() (pre-finalize branch) show low/zero coverage
+    because Brownie only measures transactions, not eth_call. They ARE tested (test_stage_view,
+    test_no_commitments, test_entitlements); coverage does not replace the mandatory cases.
+
+Per function
+  _send                stmts  2/2   branches true 1/1 false 1/1
+  award                stmts  2/2   branches true 1/1 false 1/1
+  commit               stmts  7/7   branches true 5/5 false 5/5
+  entitlementOf        stmts  2/2   branches true 2/3 false 3/3
+  finalize             stmts  6/6   branches true 2/2 false 2/2
+  reveal               stmts 12/12  branches true 10/10 false 10/10
+  sellerEntitlement    stmts  1/2   branches true 1/1 false 0/1
+  stage                stmts  0/4   branches true 0/3 false 0/3
+  withdraw             stmts  5/5   branches true 3/3 false 3/3
+  withdrawSeller       stmts  5/5   branches true 4/5 false 4/5
+
+Brownie console output
+  contract: SealedBidAuction - 87.3%
+    SealedBidAuction._send - 100.0%
+    SealedBidAuction.award - 100.0%
+    SealedBidAuction.commit - 100.0%
+    SealedBidAuction.finalize - 100.0%
+    SealedBidAuction.reveal - 100.0%
+    SealedBidAuction.withdraw - 100.0%
+    SealedBidAuction.entitlementOf - 91.7%
+    SealedBidAuction.withdrawSeller - 90.0%
+    SealedBidAuction.sellerEntitlement - 50.0%
+    SealedBidAuction.stage - 0.0%
+
+Reproduce
+  anvil --steps-tracing --port 8545 --block-base-fee-per-gas 0 --gas-limit 12000000 &
+  brownie test --network development --coverage
+  (anvil needs --steps-tracing, otherwise debug_traceTransaction returns no steps and the
+   auction contract gets no coverage; the mocks appear in reports/coverage.json only.)
+
+Result: 54 passed
