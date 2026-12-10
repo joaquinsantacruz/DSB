@@ -9,3 +9,15 @@ broadcast/
 
 # Python
 __pycache__/
+.pytest_cache/
+
+# Secrets
+.env
+secrets/
+
+# Brownie build artifacts
+build/
+deployments/
+.coverage
+# reports/ holds brownie's coverage.json (regenerated); docs/coverage.txt is the attached report
+reports/
